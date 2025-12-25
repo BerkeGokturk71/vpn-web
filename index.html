@@ -284,6 +284,279 @@
             </div>
         </div>
     </section>
+	<section id="deployment" class="py-20 bg-[#0B0D14] border-t border-white/5">
+<section id="api-docs" class="py-20 bg-[#0B0D14] relative">
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 bg-gradient-to-b from-transparent via-primary to-transparent h-1/2 opacity-50"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-white">API Uç Noktaları & Veri Yapısı</h2>
+                <p class="text-gray-400 max-w-3xl">
+                    Frontend ve Backend arasındaki veri akış şeması. Tüm isteklerde `Content-Type: application/json` başlığı zorunludur. 
+                    Token gerektiren işlemlerde `Authorization: Bearer <token>` header'ı kullanılmalıdır.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+
+                <div class="group bg-surface border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 transition">
+                    <div class="p-6 cursor-pointer flex items-center justify-between bg-white/5">
+                        <div class="flex items-center gap-4">
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded text-xs font-bold font-mono border border-blue-500/30">POST</span>
+                            <span class="font-mono text-gray-300 text-sm md:text-base">/api/v1/auth/register</span>
+                        </div>
+                        <span class="text-gray-500 text-sm italic">Kullanıcı Kaydı</span>
+                    </div>
+                    <div class="p-6 border-t border-white/5 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4">Yeni kullanıcı oluşturur ve veritabanına hash'lenmiş şifre ile kaydeder. Kullanıcıya varsayılan 'Free' paket tanımlanır.</p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Request Body (Giden)</h4>
+                                <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-gray-300 border border-white/10">
+<pre>{
+  "email": "user@example.com",
+  "password": "securePassword123",
+  "username": "vpn_user"
+}</pre>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Response (Gelen)</h4>
+                                <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-green-400 border border-white/10">
+<pre>{
+  "id": 15,
+  "email": "user@example.com",
+  "is_active": true,
+  "created_at": "2025-12-25T10:00:00"
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-surface border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 transition">
+                    <div class="p-6 cursor-pointer flex items-center justify-between bg-white/5">
+                        <div class="flex items-center gap-4">
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded text-xs font-bold font-mono border border-blue-500/30">POST</span>
+                            <span class="font-mono text-gray-300 text-sm md:text-base">/api/v1/auth/login</span>
+                        </div>
+                        <span class="text-gray-500 text-sm italic">Oturum Açma (JWT)</span>
+                    </div>
+                    <div class="p-6 border-t border-white/5 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4">
+                            Kullanıcıyı doğrular ve <strong>JWT (Access Token)</strong> üretir. 
+                            <span class="text-warning">Önemli:</span> Üretilen token güvenliği artırmak ve çoklu giriş kontrolü için <strong>Redis</strong> üzerinde önbelleğe alınır.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Request Body (Giden)</h4>
+                                <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-gray-300 border border-white/10">
+<pre>FormData (OAuth2 Password Flow)
+username: "user@example.com"
+password: "securePassword123"</pre>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Response (Gelen)</h4>
+                                <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-green-400 border border-white/10">
+<pre>{
+  "access_token": "eyJhbGciOiJIUzI1...",
+  "token_type": "bearer",
+  "expires_in": 3600
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-surface border border-white/5 rounded-xl overflow-hidden hover:border-primary/30 transition">
+                    <div class="p-6 cursor-pointer flex items-center justify-between bg-white/5">
+                        <div class="flex items-center gap-4">
+                            <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded text-xs font-bold font-mono border border-green-500/30">GET</span>
+                            <span class="font-mono text-gray-300 text-sm md:text-base">/api/v1/servers/list</span>
+                        </div>
+                        <span class="text-gray-500 text-sm italic">Sunucu Listesi</span>
+                    </div>
+                    <div class="p-6 border-t border-white/5 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4">
+                            Aktif WireGuard sunucularını listeler. Uygulama bu veriyi harita veya listede göstermek için kullanır.
+                            <br><strong>Auth:</strong> Required (Bearer Token)
+                        </p>
+                        <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-green-400 border border-white/10 overflow-x-auto">
+<pre>[
+  {
+    "id": 1,
+    "name": "Frankfurt-01",
+    "country_code": "DE",
+    "ip_address": "185.x.x.x",
+    "capacity": 85,  // Yüzdelik doluluk
+    "is_premium": false
+  },
+  {
+    "id": 2,
+    "name": "NY-Ultra-01",
+    "country_code": "US",
+    "ip_address": "192.x.x.x",
+    "capacity": 40,
+    "is_premium": true
+  }
+]</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-surface border border-warning/20 rounded-xl overflow-hidden shadow-[0_0_30px_rgba(255,167,38,0.05)] hover:border-warning/50 transition">
+                    <div class="p-6 cursor-pointer flex items-center justify-between bg-white/5">
+                        <div class="flex items-center gap-4">
+                            <span class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded text-xs font-bold font-mono border border-blue-500/30">POST</span>
+                            <span class="font-mono text-gray-300 text-sm md:text-base">/api/v1/vpn/connect</span>
+                        </div>
+                        <span class="text-warning text-sm italic font-bold"><i class="fa-solid fa-bolt mr-1"></i> WireGuard Handshake</span>
+                    </div>
+                    <div class="p-6 border-t border-white/5 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4">
+                            Bu endpoint VPN bağlantısının kalbidir. İstemci (Flutter) kendi ürettiği <code>Public Key</code>'i gönderir. 
+                            Sunucu, WireGuard arayüzüne (wg0) bu anahtarı ekler, istemciye özel bir <strong>Internal IP</strong> (örn: 10.0.0.5) atar ve bağlantı için gerekli konfigürasyonu döner.
+                        </p>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Request Body (Flutter'dan Gelen)</h4>
+                                <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-gray-300 border border-white/10">
+<pre>{
+  "server_id": 1,
+  "client_public_key": "xTp5/..." 
+  // Flutter tarafında üretilen Public Key
+}</pre>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Response (Server'dan Dönen)</h4>
+                                <div class="bg-black/50 rounded-lg p-4 font-mono text-xs text-accent border border-white/10">
+<pre>{
+  "server_public_key": "Base64Key...",
+  "endpoint": "185.x.x.x:51820",
+  "allowed_ips": "0.0.0.0/0",
+  "interface_address": "10.0.0.5/32", 
+  // İstemciye atanan özel IP
+  "dns": "1.1.1.1"
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    ```
+
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4">
+                    <span class="text-primary text-xs font-bold uppercase tracking-wider">Admin Guide</span>
+                </div>
+                <h2 class="text-3xl font-bold mb-4 text-white" data-key="deploy_title">Sunucu Kurulum & Deploy</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto" data-key="deploy_desc">
+                    SafeLink altyapısını kendi sunucunuza kurmak için aşağıdaki adımları izleyin. 
+                    Ubuntu 20.04/22.04 LTS ve Python 3.10+ gereklidir.
+                </p>
+            </div>
+
+            <div class="space-y-8">
+                
+                <div class="bg-surface border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="bg-white/5 px-6 py-4 border-b border-white/5 flex items-center justify-between">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <span class="bg-primary text-white w-6 h-6 rounded flex items-center justify-center text-xs">1</span>
+                            <span data-key="step1_title">WireGuard & Sistem Hazırlığı</span>
+                        </h3>
+                        <span class="text-xs text-gray-500 font-mono">Bash</span>
+                    </div>
+                    <div class="p-6 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4" data-key="step1_desc">Sunucuyu güncelleyin, WireGuard modüllerini ve IP yönlendirmeyi aktif edin.</p>
+                        <div class="font-mono text-sm text-gray-300 space-y-2 overflow-x-auto">
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>sudo apt update && sudo apt upgrade -y</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>sudo apt install wireguard python3-pip python3-venv redis-server postgresql -y</span></div>
+                            <div class="text-gray-500 select-none"># IP Forwarding Aktifleştirme</div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>echo "net.ipv4.ip_forward=1" >> /etc/sysctl.conf</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>sudo sysctl -p</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="bg-white/5 px-6 py-4 border-b border-white/5 flex items-center justify-between">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <span class="bg-primary text-white w-6 h-6 rounded flex items-center justify-center text-xs">2</span>
+                            <span data-key="step2_title">Backend & Sanal Ortam (Venv)</span>
+                        </h3>
+                        <span class="text-xs text-gray-500 font-mono">Python/Pip</span>
+                    </div>
+                    <div class="p-6 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4" data-key="step2_desc">Projeyi sunucuya çekin ve gerekli Python kütüphanelerini kurun.</p>
+                        <div class="font-mono text-sm text-gray-300 space-y-2 overflow-x-auto">
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>git clone https://github.com/username/safelink-backend.git</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>cd safelink-backend</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>python3 -m venv venv</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>source venv/bin/activate</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>pip install -r requirements.txt</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface border border-white/10 rounded-2xl overflow-hidden">
+                    <div class="bg-white/5 px-6 py-4 border-b border-white/5 flex items-center justify-between">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <span class="bg-primary text-white w-6 h-6 rounded flex items-center justify-center text-xs">3</span>
+                            <span data-key="step3_title">Systemd Servis Oluşturma (Production)</span>
+                        </h3>
+                        <span class="text-xs text-gray-500 font-mono">/etc/systemd/system/safelink.service</span>
+                    </div>
+                    <div class="p-6 bg-[#0F111A]">
+                        <p class="text-gray-400 text-sm mb-4" data-key="step3_desc">Uygulamanın sunucu yeniden başlasa bile sürekli çalışması için bir servis dosyası oluşturun.</p>
+                        <div class="font-mono text-xs md:text-sm text-green-400 space-y-1 overflow-x-auto border-l-2 border-primary pl-4">
+                            <div>[Unit]</div>
+                            <div>Description=Gunicorn instance to serve SafeLink API</div>
+                            <div>After=network.target</div>
+                            <br>
+                            <div>[Service]</div>
+                            <div>User=root</div>
+                            <div>Group=www-data</div>
+                            <div>WorkingDirectory=/root/safelink-backend</div>
+                            <div>Environment="PATH=/root/safelink-backend/venv/bin"</div>
+                            <div>ExecStart=/root/safelink-backend/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4</div>
+                            <br>
+                            <div>[Install]</div>
+                            <div>WantedBy=multi-user.target</div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/5 font-mono text-sm text-gray-300 space-y-2">
+                            <div class="text-gray-500 select-none"># Servisi Başlatma</div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>sudo systemctl start safelink</span></div>
+                            <div class="flex gap-2"><span class="text-primary select-none">$</span> <span>sudo systemctl enable safelink</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-warning/10 border border-warning/20 rounded-xl p-4 flex gap-4 items-start">
+                    <i class="fa-solid fa-triangle-exclamation text-warning mt-1"></i>
+                    <div>
+                        <h4 class="font-bold text-warning text-sm" data-key="warn_title">Önemli Not</h4>
+                        <p class="text-gray-400 text-sm mt-1" data-key="warn_desc">
+                            Production ortamında Nginx'i Reverse Proxy olarak kurmayı ve SSL sertifikası (Certbot) almayı unutmayın. Veritabanı bağlantı ayarlarını <code>.env</code> dosyasında yapılandırın.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+
+
 
     <footer class="border-t border-white/10 bg-black pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
